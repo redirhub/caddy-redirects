@@ -15,7 +15,8 @@ otherwise, and while the subscription is down, changes apply at the next poll (`
 For `GET` and `HEAD` requests on a hostname listed in the rules:
 
 - the check path `/_redirhub/check` is answered with the hostname's check token, which proves
-  ownership of the hostname to RedirHub;
+  ownership of the hostname to RedirHub, and the module's name and version
+  (`client=caddy-redirects/0.5.0`), which RedirHub counts;
 - a rule for the exact hostname and path (any scheme) redirects before the rest of the route;
 - a host's catch-all rule redirects only when the rest of the route answers `404`;
 - a rule with status `frame` answers the same way, but with a `200` HTML page showing the target

@@ -208,7 +208,7 @@ func (n *notifier) connect(ctx context.Context) error {
 	}
 	req.Header.Set("Accept", "text/event-stream")
 	req.Header.Set("Cache-Control", "no-cache")
-	req.Header.Set("User-Agent", "caddy-redirects/"+Version)
+	req.Header.Set("User-Agent", clientName)
 	if n.token != "" {
 		req.Header.Set("Authorization", "Bearer "+n.token)
 	}

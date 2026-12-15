@@ -78,7 +78,9 @@ func specCases(t *testing.T) []specCase {
 		}
 		cases = append(cases, specCase{
 			name: f[0], method: f[1], url: f[2], referer: dash(f[3]), userAgent: dash(f[4]),
-			site: num(f[5]), outcome: f[6], status: num(f[7]), location: dash(f[8]), body: dash(f[9]),
+			site: num(f[5]), outcome: f[6], status: num(f[7]), location: dash(f[8]),
+			// {client} stands for the client's own name.
+			body:   strings.ReplaceAll(dash(f[9]), "{client}", clientName),
 			report: num(f[10]),
 		})
 	}

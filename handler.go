@@ -33,8 +33,13 @@ import (
 	"go.uber.org/zap"
 )
 
-// Version is sent in the User-Agent of rules downloads and reports.
-const Version = "0.4.0"
+// Version is the module's release.
+const Version = "0.5.0"
+
+// clientName names the module (integration-spec, "Identifying the client"):
+// the client= field of the check path's answer and the User-Agent of rules
+// downloads and reports.
+const clientName = "caddy-redirects/" + Version
 
 func init() {
 	caddy.RegisterModule(Handler{})
@@ -170,7 +175,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request, next caddyht
 	report404 := host.Report404 || h.Report404 == Report404All
 
 	if listed && r.URL.Path == rs.CheckPath {
-		body := "token=" + host.Token + " etag=" + rs.ETag
+		body := "token=" + host.Token + " etag=" + rs.ETag + " client=" + clientName
 		hdr := w.Header()
 		hdr.Set("Content-Type", "text/plain; charset=utf-8")
 		hdr.Set("Cache-Control", "no-store")

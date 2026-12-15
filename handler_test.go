@@ -135,7 +135,7 @@ func TestCheckPath(t *testing.T) {
 	env := newTestEnv(t, sampleRules)
 	s := &site{}
 	w := serve(t, env.h, s, request("GET", "https://promo.example.com/_redirhub/check"))
-	if w.Code != 200 || w.Body.String() != "token=EEEXQ4RS etag=etag-1" {
+	if w.Code != 200 || w.Body.String() != "token=EEEXQ4RS etag=etag-1 client=caddy-redirects/"+Version {
 		t.Fatalf("got %d %q", w.Code, w.Body.String())
 	}
 	if w.Header().Get("Cache-Control") != "no-store" || !strings.HasPrefix(w.Header().Get("Content-Type"), "text/plain") {
@@ -157,7 +157,7 @@ func TestCheckPath(t *testing.T) {
 func TestCheckPathBeforeExactRule(t *testing.T) {
 	env := newTestEnv(t, "@host a.example.com check=TOK\n@check /_redirhub/check\na.example.com/_redirhub/check\thttps://x.example.com/\n")
 	w := serve(t, env.h, &site{}, request("GET", "https://a.example.com/_redirhub/check"))
-	if w.Code != 200 || w.Body.String() != "token=TOK etag=etag-1" {
+	if w.Code != 200 || w.Body.String() != "token=TOK etag=etag-1 client="+clientName {
 		t.Fatalf("got %d %q", w.Code, w.Body.String())
 	}
 }
