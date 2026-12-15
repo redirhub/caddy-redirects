@@ -82,7 +82,9 @@ Check that both modules are in the binary:
    an environment variable (it is a secret: it authenticates your reports).
 
 Once deployed, the first answer on the check path proves each hostname is yours and connects it;
-the dashboard checks every 15 minutes, or immediately with **Check now**.
+the dashboard checks every 15 minutes, or immediately with **Check now**. The answer also names
+the module and its version (`client=caddy-redirects/0.5.0`), as does the `User-Agent` of its rules
+downloads and reports.
 
 ## Caddyfile
 

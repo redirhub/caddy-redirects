@@ -16,8 +16,8 @@ lowercase percent-encoding	GET	https://promo.example.test/preise/%c3%bcber-uns	-
 unknown option ignored	GET	https://promo.example.test/spring	-	-	404	redirect	307	https://promo.example.test/sale	-	14
 unknown flag skips the rule	GET	https://promo.example.test/beta	-	-	200	site	200	-	-	-
 a 404 with a quoted User-Agent	GET	https://promo.example.test/missing?x=1	https://www.example.test/links	Mozilla/5.0 "quoted" \slash	404	site	404	-	-	15
-check path	GET	https://promo.example.test/_redirhub/check	-	-	404	check	200	-	token=FAKEprmo etag=spec-v1	-
-check path, hostname in any letter case	GET	https://SHOP.example.test/_redirhub/check	-	-	404	check	200	-	token=FAKEshop etag=spec-v1	-
+check path	GET	https://promo.example.test/_redirhub/check	-	-	404	check	200	-	token=FAKEprmo etag=spec-v1 client={client}	-
+check path, hostname in any letter case	GET	https://SHOP.example.test/_redirhub/check	-	-	404	check	200	-	token=FAKEshop etag=spec-v1 client={client}	-
 root rule	GET	https://shop.example.test/	-	-	200	redirect	302	https://www.example.test/home	-	16
 catch-all only on the site's 404, p and q	GET	https://shop.example.test/gone/page?a=1	-	-	404	redirect	301	https://www.example.test/gone/page?a=1	-	17
 catch-all appends the escaped path	GET	https://shop.example.test/caf%C3%A9	-	-	404	redirect	301	https://www.example.test/caf%C3%A9	-	18

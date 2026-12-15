@@ -245,7 +245,7 @@ func (f *fetcher) fetchOnce(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "caddy-redirects/"+Version)
+	req.Header.Set("User-Agent", clientName)
 	if f.etag != "" && f.Rules() != nil {
 		req.Header.Set("If-None-Match", f.etag)
 	}
